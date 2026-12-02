@@ -1,0 +1,94 @@
+================================================================================
+ПОШАГОВАЯ ИНСТРУКЦИЯ ЗАПУСКА: ПРАКТИКА №5 (USRP B200) И ПРАКТИКА №4 (COST-231 HATA)
+================================================================================
+
+################################################################################
+ЧАСТЬ А. ПРАКТИКА №5 — ЗАПУСК LTE НА БАЗЕ srsRAN_4G И USRP B200 (6, 25, 50 RB)
+################################################################################
+
+--- ШАГ 1. Проверка подключения USRP B200 ---
+uhd_usrp_probe
+
+--- ШАГ 2. (Если ещё не собрано с поддержкой LTE-частот) Пересборка srsRAN_4G ---
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build
+rm -f CMakeCache.txt
+make clean
+cmake .. -DUSE_LTE_RATES=True
+make -j$(nproc)
+
+--- ШАГ 3. Запуск сети (открыть 4 терминала в папке build) ---
+
+[ТЕРМИНАЛ 1 — Ядро сети EPC]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsepc/src
+sudo ./srsepc
+
+[ТЕРМИНАЛ 2 — Базовая станция eNodeB (выберите нужную команду для 6, 25 или 50 RB)]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsenb/src
+
+# Вариант для 6 RB (1.4 МГц):
+sudo ./srsenb --expert.lte_sample_rates=true --enb.n_prb=6 enb.conf
+
+# Вариант для 25 RB (5 МГц):
+sudo ./srsenb --expert.lte_sample_rates=true --enb.n_prb=25 enb.conf
+
+# Вариант для 50 RB (10 МГц):
+sudo ./srsenb --expert.lte_sample_rates=true --enb.n_prb=50 enb.conf
+
+[ТЕРМИНАЛ 3 — Абонентский терминал UE]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsue/src
+sudo ./srsue --expert.lte_sample_rates=true --gw.netns=uel ue.conf
+
+--- ШАГ 4. Замер скорости (Downlink и Uplink) через iperf3 ---
+(Выполнять после появления надписи "Network attach successful" в Терминале 3)
+
+[ТЕРМИНАЛ 4 — Запуск сервера iperf3 на стороне ядра сети]
+iperf3 -s
+
+[ТЕРМИНАЛ 5 — Замер скорости Uplink (от UE к EPC)]
+sudo ip netns exec uel iperf3 -c 172.16.0.1 -t 10
+
+[ТЕРМИНАЛ 5 — Замер скорости Downlink (от EPC к UE, флаг -R)]
+sudo ip netns exec uel iperf3 -c 172.16.0.1 -t 10 -R
+
+
+################################################################################
+ЧАСТЬ Б. ПРАКТИКА №4 — МОДЕЛЬ ЗАТУХАНИЯ COST-231 HATA (ОКУМУРА-ХАТА) В GNU RADIO
+################################################################################
+
+--- ШАГ 1. Запуск GNU Radio Companion (ЗАПУСКАТЬ ПЕРВЫМ!) ---
+gnuradio-companion
+
+# В схеме GNU Radio должны быть соединены:
+# ZMQ REQ Source (tcp://127.0.0.1:2005, Bind=No) -> Multiply Const (att_lin) -> Add(0)
+# Noise Source (Complex, Gaussian, Amp=0.02) -> Add(1)
+# Add -> ZMQ REP Sink (tcp://*:2006, Bind=Yes) + QT GUI Frequency Sink + File Sink (/tmp/lte_signal.bin)
+#
+# Значения att_lin для дистанций (или ползунок QT GUI Range dist_km):
+# 1000 м (1 км)   -> 0.292
+# 2000 м (2 км)   -> 0.086
+# 3000 м (3 км)   -> 0.042
+# 5000 м (5 км)   -> 0.017
+# 100000 м (100 км) -> 0.000088
+#
+# >>> Нажмите зеленую кнопку PLAY в GNU Radio перед переходом к Шагу 2! <<<
+
+--- ШАГ 2. Запуск srsRAN 4G через ZeroMQ (3 терминала) ---
+
+[ТЕРМИНАЛ 1 — Ядро сети EPC]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsepc/src
+sudo ./srsepc
+
+[ТЕРМИНАЛ 2 — Базовая станция eNodeB (отправляет сигнал в GNU Radio на порт 2005)]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsenb/src
+./srsenb --rf.device_name=zmq --rf.device_args="fail_on_disconnect=true,tx_port=tcp://*:2005,rx_port=tcp://localhost:2001,id=enb,base_srate=23.04e6"
+
+[ТЕРМИНАЛ 3 — Абонент UE (принимает ослабленный сигнал от GNU Radio с порта 2006)]
+cd ~/Desktop/LTE/SRS/srsRAN_4G/build/srsue/src
+sudo ./srsue --rf.device_name=zmq --rf.device_args="tx_port=tcp://*:2001,rx_port=tcp://localhost:2006,id=ue,base_srate=23.04e6" --gw.netns=uel
+
+--- ШАГ 3. Снятие показаний и построение графиков ---
+# 1. В Терминале 3 (srsue) нажать 't' и Enter для просмотра живых RSRP и SNR.
+# 2. В окне GNU Radio с интервалом 2 сек переключить dist_km: 1.0 -> 2.0 -> 3.0 -> 5.0 -> 100.0.
+# 3. Нажать STOP в GNU Radio и запустить скрипт построения графиков:
+python3 parse_single_file.py
+================================================================================
