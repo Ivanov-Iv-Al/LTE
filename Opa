@@ -1,0 +1,151 @@
+import os
+import numpy as np
+import matplotlib.pyplot as plt
+
+# =====================================================================
+# 1. ПАРАМЕТРЫ МОДЕЛИ COST-231 HATA И СЕТИ LTE
+# =====================================================================
+FILENAME = '/tmp/lte_signal.bin'  # Путь к файлу записи из GNU Radio (если есть)
+fs = 11.52e6                      # Частота дискретизации (11.52 МГц)
+f_mhz = 2680.0                    # Несущая частота (МГц, Band 7)
+h_bs = 30.0                       # Высота антенны базовой станции (м)
+h_ms = 1.5                        # Высота антенны абонента UE (м)
+c_m = 3.0                         # Поправка для плотной городской застройки (дБ)
+p_tx_dbm = 43.0                   # Мощность передатчика eNB (43 дБм = 20 Вт)
+n_rb = 50                         # Число ресурсных блоков (полоса 10 МГц)
+bw_hz = 9e6                       # Активная полоса 50 PRB (9.0 МГц)
+nf_db = 7.0                       # Коэффициент шума приемника (Noise Figure, дБ)
+
+distances_m = np.array([1000, 2000, 3000, 5000, 100000], dtype=float)
+distances_km = distances_m / 1000.0
+distances_labels = ['1000 м', '2000 м', '3000 м', '5000 м', '100000 м']
+
+# =====================================================================
+# 2. ТЕОРЕТИЧЕСКИЙ РАСЧЕТ ПО МОДЕЛИ COST-231 HATA
+# =====================================================================
+# Мощность теплового шума приемника (в всей полосе 9 МГц и на 1 поднесущую 15 кГц)
+noise_power_dbm = -174.0 + 10 * np.log10(bw_hz) + nf_db
+noise_re_dbm = -174.0 + 10 * np.log10(15e3) + nf_db
+
+# Поправочный коэффициент высоты антенны UE
+a_hms = 3.2 * (np.log10(11.75 * h_ms))**2 - 4.97
+
+# Потери распространения Path Loss (дБ)
+pl_db = (46.3 + 33.9 * np.log10(f_mhz) - 13.82 * np.log10(h_bs) - a_hms
+         + (44.9 - 6.55 * np.log10(h_bs)) * np.log10(distances_km) + c_m)
+
+# Линейный коэффициент ослабления амплитуды для GNU Radio (с учетом усиления тракта 135 дБ)
+att_lin_gnuradio = 10**(-(pl_db - 135.0) / 20.0)
+
+# Расчет RSRP, SINR и RSRQ
+p_rx_dbm = p_tx_dbm - pl_db
+rsrp_dbm = p_rx_dbm - 10 * np.log10(n_rb * 12)
+sinr_db = rsrp_dbm - noise_re_dbm
+rssi_dbm = 10 * np.log10(10**(p_rx_dbm / 10.0) + 10**(noise_power_dbm / 10.0))
+rsrq_db = 10 * np.log10(n_rb) + rsrp_dbm - rssi_dbm
+
+print("=" * 78)
+print(f"{'Dist (m)':>10} | {'PL (dB)':>9} | {'att_lin':>10} | {'RSRP (dBm)':>11} | {'SINR (dB)':>10} | {'RSRQ (dB)':>10}")
+print("-" * 78)
+for d, pl, att, rsrp, sinr, rsrq in zip(distances_m, pl_db, att_lin_gnuradio, rsrp_dbm, sinr_db, rsrq_db):
+    print(f"{int(d):>10} | {pl:>9.2f} | {att:>10.6f} | {rsrp:>11.2f} | {sinr:>10.2f} | {rsrq:>10.2f}")
+print("=" * 78)
+
+# =====================================================================
+# 3. ПОСТРОЕНИЕ ГРАФИКОВ ЗАВИСИМОСТИ ОТ РАССТОЯНИЯ
+# =====================================================================
+fig1, axes1 = plt.subplots(3, 1, figsize=(9.5, 9.5), sharex=True)
+
+axes1[0].plot(distances_km, rsrp_dbm, 'o-', color='#1f77b4', linewidth=2, markersize=7)
+axes1[0].axhline(-120, color='red', linestyle='--', linewidth=1, label='Порог чувствительности UE (-120 дБм)')
+axes1[0].set_ylabel('RSRP (дБм)', fontsize=11, fontweight='bold')
+axes1[0].set_title('Зависимость RSRP, SINR и RSRQ от расстояния (модель COST-231 Hata)', fontsize=12, fontweight='bold')
+axes1[0].grid(True, linestyle=':', alpha=0.7)
+axes1[0].legend()
+
+axes1[1].plot(distances_km, sinr_db, 's-', color='#2ca02c', linewidth=2, markersize=7)
+axes1[1].axhline(0, color='red', linestyle='--', linewidth=1, label='Порог устойчивой демодуляции (0 дБ)')
+axes1[1].set_ylabel('SINR (дБ)', fontsize=11, fontweight='bold')
+axes1[1].grid(True, linestyle=':', alpha=0.7)
+axes1[1].legend()
+
+axes1[2].plot(distances_km, rsrq_db, '^-', color='#ff7f0e', linewidth=2, markersize=7)
+axes1[2].axhline(-19.5, color='red', linestyle='--', linewidth=1, label='Минимальный порог RSRQ (-19.5 дБ)')
+axes1[2].set_ylabel('RSRQ (дБ)', fontsize=11, fontweight='bold')
+axes1[2].set_xlabel('Расстояние между eNB и UE, км (логарифмическая шкала)', fontsize=11, fontweight='bold')
+axes1[2].set_xscale('log')
+axes1[2].grid(True, which='both', linestyle=':', alpha=0.7)
+axes1[2].legend()
+
+plt.tight_layout()
+plt.savefig('cost_hata_vs_distance.png', dpi=150)
+
+# =====================================================================
+# 4. ОБРАБОТКА ЗАПИСАННОГО ДАМПА ИЗ GNU RADIO (ЕСЛИ ФАЙЛ СУЩЕСТВУЕТ)
+# =====================================================================
+if os.path.exists(FILENAME) and os.path.getsize(FILENAME) > 0:
+    samples = np.fromfile(FILENAME, dtype=np.complex64)
+    samples = np.nan_to_num(samples)
+    total_sec = len(samples) / fs
+    print(f"\nНайден файл дампа {FILENAME}: {len(samples)} сэмплов ({total_sec:.2f} сек). Строим график по записи...")
+
+    win_sec = 0.05
+    win_len = int(fs * win_sec)
+    num_wins = len(samples) // win_len
+
+    win_powers = [np.mean(np.abs(samples[i*win_len:(i+1)*win_len])**2) for i in range(num_wins)]
+    noise_floor_lin = np.percentile(win_powers, 5)
+    cal_offset = noise_power_dbm - 10 * np.log10(noise_floor_lin + 1e-20)
+
+    time_axis, rsrp_trace, sinr_trace, rsrq_trace = [], [], [], []
+    for i in range(num_wins):
+        seg = samples[i * win_len : (i + 1) * win_len]
+        p_tot_lin = np.mean(np.abs(seg)**2)
+        p_sig_lin = max(p_tot_lin - noise_floor_lin, noise_floor_lin * 1e-4)
+
+        rssi_val = 10 * np.log10(p_tot_lin + 1e-20) + cal_offset
+        p_rx_val = 10 * np.log10(p_sig_lin + 1e-20) + cal_offset
+        rsrp_val = p_rx_val - 10 * np.log10(n_rb * 12)
+        sinr_val = 10 * np.log10(p_sig_lin / (noise_floor_lin + 1e-20))
+        rsrq_val = 10 * np.log10(n_rb) + rsrp_val - rssi_val
+
+        time_axis.append(i * win_sec)
+        rsrp_trace.append(rsrp_val)
+        sinr_trace.append(sinr_val)
+        rsrq_trace.append(rsrq_val)
+
+    time_axis = np.array(time_axis)
+    split_times = np.linspace(0, total_sec, 6)
+    zone_colors = ['#e8f5e9', '#fffde7', '#fff3e0', '#ffebee', '#f3e5f5']
+
+    fig2, axes2 = plt.subplots(3, 1, figsize=(11, 9), sharex=True)
+    traces = [
+        (axes2[0], np.array(rsrp_trace), 'RSRP (дБм)', '#1f77b4', 'Изменение RSRP, SINR и RSRQ по записи эксперимента из GNU Radio'),
+        (axes2[1], np.array(sinr_trace), 'SINR (дБ)', '#2ca02c', None),
+        (axes2[2], np.array(rsrq_trace), 'RSRQ (дБ)', '#ff7f0e', None)
+    ]
+
+    for idx in range(5):
+        t_s, t_e = split_times[idx], split_times[idx + 1]
+        for ax, tr, ylabel, col, title in traces:
+            ax.axvspan(t_s, t_e, color=zone_colors[idx], alpha=0.7)
+            if idx > 0:
+                ax.axvline(t_s, color='gray', linestyle='--', linewidth=1)
+            if ax == axes2[0]:
+                y_pos = np.max(tr) - (np.max(tr) - np.min(tr)) * 0.08
+                ax.text((t_s + t_e) / 2, y_pos, distances_labels[idx],
+                        ha='center', va='top', fontweight='bold', fontsize=9.5,
+                        bbox=dict(boxstyle='round,pad=0.2', facecolor='white', alpha=0.85))
+
+    for ax, tr, ylabel, col, title in traces:
+        ax.plot(time_axis, tr, color=col, linewidth=1.5)
+        ax.set_ylabel(ylabel, fontsize=11, fontweight='bold')
+        ax.grid(True, linestyle=':', alpha=0.6)
+        if title:
+            ax.set_title(title, fontsize=12, fontweight='bold')
+
+    axes2[2].set_xlabel('Время записи эксперимента (с)', fontsize=11, fontweight='bold')
+    plt.tight_layout()
+    plt.savefig('cost_hata_recorded_trace.png', dpi=150)
+
+plt.show()
