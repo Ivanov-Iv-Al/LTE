@@ -1,0 +1,35 @@
+\chapter{Практическая реализация}
+\label{ch:practical_zc}
+
+\section{Программная генерация и проверка свойств Zadoff--Chu}
+
+Для исследования свойств последовательности Zadoff--Chu был разработан программный скрипт на языке Python с использованием библиотеки векторных вычислений \texttt{NumPy} и средств визуализации \texttt{Matplotlib}. В качестве параметров выбраны длина $N_{ZC} = 63$ и корень $u = 25$, что соответствует одному из трех первичных сигналов синхронизации PSS в стандарте LTE.
+
+Листинг программы расчета последовательности, построения сигнального созвездия и вычисления периодической автокорреляционной функции представлен ниже:
+
+\begin{lstlisting}[language=Python, caption=Генерация последовательности Zadoff--Chu и исследование ее свойств]
+import numpy as np
+import matplotlib.pyplot as plt
+
+def generate_zadoff_chu(u: int, N: int, q: int = 0) -> np.ndarray:
+    n = np.arange(N)
+    cf = N % 2
+    return np.exp(-1j * np.pi * u * n * (n + cf + 2 * q) / N)
+
+N_ZC = 63
+u = 25
+zc_seq = generate_zadoff_chu(u=u, N=N_ZC)
+
+# Проверка постоянства амплитуды
+amplitudes = np.abs(zc_seq)
+print(f"Минимальная амплитуда: {amplitudes.min():.4f}, максимальная: {amplitudes.max():.4f}")
+
+# Вычисление периодической автокорреляции при циклическом сдвиге tau = 20
+tau_shift = 20
+zc_shifted = np.roll(zc_seq, tau_shift)
+lags = np.arange(N_ZC)
+autocorr = np.array([
+    np.abs(np.sum(zc_shifted * np.conj(np.roll(zc_seq, tau)))) / N_ZC
+    for tau in lags
+])
+\end{lstlisting}
