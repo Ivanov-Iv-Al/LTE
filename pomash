@@ -1,0 +1,60 @@
+Установите необходимые пакеты:
+sudo apt-get install autoconf automake build-essential ccache cmake
+cpufrequtils doxygen ethtool g++ git inetutils-tools libboost-all-dev
+libncurses5 libncurses5-dev libusb-1.0-0 libusb-1.0-0-dev libusb-dev python3-
+dev python3-mako python3-numpy python3-requests python3-scipy python3-
+setuptools python3-ruamel.yaml
+Клонируйте репозиторий UHD и соберите драйвер:
+git clone -b UHD-4.1 https://github.com/EttusResearch/uhd.git
+cd uhd/host/
+mkdir build
+cd build
+cmake ../
+make
+Установите UHD :
+sudo make install
+sudo ldconfig
+Проверьте установленную версию:
+
+uhd_config_info --print-all
+После установки/обновления драйверов необходимо подключить оборудование и
+проверить, что всё работает корректно. Для USRP с драйверами UHD выполните
+следующую команду:
+
+uhd_usrp_probe
+
+Запустить компоненты srsRAN 4G на 6, 25, 50 RB
+epc:
+sudo srsepc/src/srsepc
+enb:
+sudo srsenb/src/srsenb enb.conf
+ue:
+sudo srsue/src/srsue ue.conf
+Важный момент: на значениях RB: 25, 50, 75, 100 будет проблемы с sample rate и
+соответственно connect будет отсутствовать.
+Решением будет:
+
+1. Пересобрать проект с флагом:
+
+cmake .. -DUSE_LTE_RATES=True
+
+2. Указать параметр при запуске (либо):
+
+sudo srsenb/src/srsenb --expert.lte_sample_rates=true enb.conf
+sudo srsue/src/srsue --expert.lte_sample_rates=true ue.conf
+
+3. Создать раздел в .conf файлах (либо):
+
+[expert]
+lte_sample_rates=true
+Без этого могут возникнуть проблемы с работоспособностью LTE на USRP N310, потому
+что:
+ Некорректная частота дискретизации (Sample Rate)
+o LTE использует фиксированные частоты дискретизации, кратные 1.92, 3.84,
+7.68, 15.36 и 30.72 МГц.
+o Без этого флага USRP может выбрать частоту дискретизации, которая не
+соответствует этим значениям. В результате сигнал может быть искажен, и
+система не будет корректно работать.
+4. Результаты
+Сравнить скорость на разных ресурсных блоках (6, 25, 50). Результаты поместить в отчет с
+кратким описанием хода работ.
