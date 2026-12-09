@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (MiKTeX 24.4) (preloaded format=xelatex 2025.2.9)  9 DEC 2026 18:12
+This is XeTeX, Version 3.141592653-2.6-0.999996 (MiKTeX 24.4) (preloaded format=xelatex 2025.2.9)  9 DEC 2026 18:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1337,9 +1337,77 @@ Underfull \hbox (badness 2856) in paragraph at lines 11--12
 
 ]
 
+LaTeX Warning: Citation 'lazarev_2016' on page 4 undefined on input line 6.
+
+
+Underfull \hbox (badness 1454) in paragraph at lines 6--7
+[]\TU/TimesNewRoman(0)/m/n/14.4 В стандарте LTE последовательности Задова–Чу (Zadoff–Chu, ZC-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 6--7
+\TU/TimesNewRoman(0)/m/n/14.4 последовательности) применяются при передаче вниз для формиро-
+ []
+
+
+Underfull \hbox (badness 3919) in paragraph at lines 6--7
+\TU/TimesNewRoman(0)/m/n/14.4 вания первичного синхронизирующего сигнала (PSS), а при передаче
+ []
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 4 undefined on input line 8.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 8--9
+[]\TU/TimesNewRoman(0)/m/n/14.4 В общем виде ZC-последовательность описывается функци-
+ []
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 4 undefined on input line 14.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 16--18
+[]\TU/TimesNewRoman(0)/m/n/14.4 ZC-последовательности относятся к классу \TU/TimesNewRoman(0)/b/n/14.4 CAZAC \TU/TimesNewRoman(0)/m/n/14.4 (\TU/TimesNewRoman(0)/m/it/14.4 Constant-
+ []
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 4 undefined on input line 18.
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 4 undefined on input line 24.
+
+
+
 [4
 
 ]
+
+LaTeX Warning: Citation 'lazarev_2016' on page 5 undefined on input line 36.
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 5 undefined on input line 41.
+
+LaTeX Font Info:    Font shape `TU/TimesNewRoman(0)/bx/n' in size <12> not available
+(Font)              Font shape `TU/TimesNewRoman(0)/b/n' tried instead on input line 41.
+
+Underfull \hbox (badness 10000) in paragraph at lines 41--41
+[]\TU/TimesNewRoman(0)/m/n/12 Таблица 1 — |Форматы и длины ZC-последовательностей преамбул PRACH в
+ []
+
+
+Overfull \hbox (105.96474pt too wide) in paragraph at lines 43--58
+ [][] 
+ []
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 5 undefined on input line 60.
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 5 undefined on input line 66.
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 5 undefined on input line 72.
+
 File: images/zc_formula.png Graphic file (type bmp)
 <images/zc_formula.png>
 
@@ -1347,166 +1415,90 @@ File: images/zc_formula.png Graphic file (type bmp)
 [5]) (4_chap2.tex
 
 [6]
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 10.
 
-Missing character: There is no П in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no в in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no п in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no т in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no я in font [lmmono10-regular]:!
-Missing character: There is no н in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no т in font [lmmono10-regular]:!
-Missing character: There is no в in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
-Missing character: There is no п in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no т in font [lmmono10-regular]:!
-Missing character: There is no у in font [lmmono10-regular]:!
-Missing character: There is no д in font [lmmono10-regular]:!
-Missing character: There is no ы in font [lmmono10-regular]:!
-Missing character: There is no М in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no н in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no ь in font [lmmono10-regular]:!
-Missing character: There is no н in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no я in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
-Missing character: There is no п in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no т in font [lmmono10-regular]:!
-Missing character: There is no у in font [lmmono10-regular]:!
-Missing character: There is no д in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no ь in font [lmmono10-regular]:!
-Missing character: There is no н in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no я in font [lmmono10-regular]:!
-Missing character: There is no В in font [lmmono10-regular]:!
-Missing character: There is no ы in font [lmmono10-regular]:!
-Missing character: There is no ч in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no н in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no п in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no д in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no ч in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no й in font [lmmono10-regular]:!
-Missing character: There is no а in font [lmmono10-regular]:!
-Missing character: There is no в in font [lmmono10-regular]:!
-Missing character: There is no т in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no я in font [lmmono10-regular]:!
-Missing character: There is no ц in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no п in font [lmmono10-regular]:!
-Missing character: There is no р in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no ц in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no л in font [lmmono10-regular]:!
-Missing character: There is no и in font [lmmono10-regular]:!
-Missing character: There is no ч in font [lmmono10-regular]:!
-Missing character: There is no е in font [lmmono10-regular]:!
-Missing character: There is no с in font [lmmono10-regular]:!
-Missing character: There is no к in font [lmmono10-regular]:!
-Missing character: There is no о in font [lmmono10-regular]:!
-Missing character: There is no м in font [lmmono10-regular]:!
+LaTeX Warning: Citation 'lazarev_2016' on page 7 undefined on input line 6.
+
+
+LaTeX Warning: Citation 'lazarev_2016' on page 7 undefined on input line 9.
+
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 12.
 Missing character: There is no с in font [lmmono10-regular]:!
 Missing character: There is no д in font [lmmono10-regular]:!
 Missing character: There is no в in font [lmmono10-regular]:!
 Missing character: There is no и in font [lmmono10-regular]:!
 Missing character: There is no г in font [lmmono10-regular]:!
+Missing character: There is no а in font [lmmono10-regular]:!
+Missing character: There is no н in font [lmmono10-regular]:!
+Missing character: There is no а in font [lmmono10-regular]:!
+Missing character: There is no о in font [lmmono10-regular]:!
+Missing character: There is no д in font [lmmono10-regular]:!
+Missing character: There is no и in font [lmmono10-regular]:!
+Missing character: There is no н in font [lmmono10-regular]:!
+Missing character: There is no к in font [lmmono10-regular]:!
+Missing character: There is no о in font [lmmono10-regular]:!
+Missing character: There is no р in font [lmmono10-regular]:!
 Missing character: There is no е in font [lmmono10-regular]:!
-) (5_chap3.tex
+Missing character: There is no н in font [lmmono10-regular]:!
+Missing character: There is no ь in font [lmmono10-regular]:!
+
 
 [7
 
+]) (5_chap3.tex
+
+[8]
+File: images/zc_pss_analysis.png Graphic file (type bmp)
+<images/zc_pss_analysis.png>
+File: images/zc_prach_const.png Graphic file (type bmp)
+<images/zc_prach_const.png>
+File: images/zc_prach_corr.png Graphic file (type bmp)
+<images/zc_prach_corr.png>
+
+
+[9
+
 ]
-File: images/zc_const_amp.png Graphic file (type bmp)
-<images/zc_const_amp.png>
 
-
-[8
-
-]
-File: images/zc_autocorr.png Graphic file (type bmp)
-<images/zc_autocorr.png>
-
-Underfull \hbox (badness 1742) in paragraph at lines 43--44
-[]|\TU/TimesNewRoman(0)/m/n/12 Низкий пик-фактор (PAPR), отсутствие
+[10]
+Underfull \hbox (badness 10000) in paragraph at lines 52--52
+[]|\TU/TimesNewRoman(0)/m/n/12 Длина ZC-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 43--44
-\TU/TimesNewRoman(0)/m/n/12 амплитудных искажений в усилителе
+Underfull \hbox (badness 10000) in paragraph at lines 54--55
+[]|\TU/TimesNewRoman(0)/m/n/12 Минимальный пик-
  []
 
 
-Underfull \hbox (badness 3919) in paragraph at lines 45--46
-[]|\TU/TimesNewRoman(0)/m/n/12 Отсутствие межканальной интерферен-
+Underfull \hbox (badness 10000) in paragraph at lines 58--58
+[]|\TU/TimesNewRoman(0)/m/n/12 Максимальный уровень
  []
 
 
-Overfull \hbox (44.93028pt too wide) in paragraph at lines 39--50
+Underfull \hbox (badness 8038) in paragraph at lines 58--59
+[]|\TU/TimesNewRoman(0)/m/n/12 Разделение секторов и
+ []
+
+
+Overfull \hbox (80.53648pt too wide) in paragraph at lines 48--61
  [][] 
  []
 
 ) (6_chap4.tex
 
-[9]
+[11]
+Underfull \hbox (badness 4479) in paragraph at lines 11--12
+[]\TU/TimesNewRoman(0)/b/n/14.4 Исследован механизм формирования 64 преамбул PRACH\TU/TimesNewRoman(0)/m/n/14.4 :
+ []
 
-[10]) (7_chap5.tex
 
-[11
+Underfull \hbox (badness 1552) in paragraph at lines 11--12
+\TU/TimesNewRoman(0)/m/n/14.4 на примере формата преамбулы $\OT1/cmr/m/n/14.4 0$ \TU/TimesNewRoman(0)/m/n/14.4 ($\OML/cmm/m/it/14.4 N[] \OT1/cmr/m/n/14.4 = 839$\TU/TimesNewRoman(0)/m/n/14.4 ) и параметра
+ []
+
+) (7_chap5.tex
+
+[12
 
 ]
 
@@ -1536,7 +1528,7 @@ Underfull \hbox (badness 1460) in paragraph at lines 14--1
 
 
 
-[12
+[13
 
 ])
 
@@ -1548,7 +1540,7 @@ See the caption package documentation for explanation.
 
 
 
-[13
+[14
 
 ]
 \tf@toc=\write6
@@ -1559,19 +1551,28 @@ See the caption package documentation for explanation.
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `0_main.out' has not changed.
-(rerunfilecheck)             Checksum: CDC4A55382F59518901C807E397E27F6;6324.
+(rerunfilecheck)             Checksum: CA100D4A9B0EF277643A8087345BAF7B;6665.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                0_main
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to '0_main.run.xml'.
 \openout1 = `0_main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30522 strings out of 408643
- 572643 string characters out of 5744873
- 1790404 words of memory out of 5000000
- 53213 multiletter control sequences out of 15000+600000
- 564500 words of font info for 82 fonts, out of 8000000 for 9000
+ 30813 strings out of 408643
+ 579010 string characters out of 5744873
+ 1812070 words of memory out of 5000000
+ 53499 multiletter control sequences out of 15000+600000
+ 564524 words of font info for 85 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 85i,11n,108p,1248b,3938s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 85i,12n,108p,1248b,5631s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on 0_main.xdv (13 pages, 172936 bytes).
+Output written on 0_main.xdv (14 pages, 176180 bytes).

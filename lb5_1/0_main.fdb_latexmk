@@ -1,29 +1,29 @@
 # Fdb version 4
-["biber 0_main"] 0 "0_main.bcf" "0_main.bbl" "0_main" 1796814763.79054 0
+["biber 0_main"] 0 "0_main.bcf" "0_main.bbl" "0_main" 1796815331.79057 0
   "0_main.bcf" 0 -1 0 "xelatex"
   "bibl.bib" 0 -1 0 ""
   (generated)
   "0_main.bbl"
   "0_main.blg"
   (rewritten before read)
-["xdvipdfmx"] 1796814762.34529 "0_main.xdv" "0_main.pdf" "0_main" 1796814763.79946 0
-  "0_main.xdv" 1796814761 172936 c8a05414ae0c5546ab7730ee05a13bcf "xelatex"
+["xdvipdfmx"] 1796815329.69035 "0_main.xdv" "0_main.pdf" "0_main" 1796815331.79968 0
+  "0_main.xdv" 1796815328 176180 8a8cb1307dfebc26b622e83ba982ea1e "xelatex"
   (generated)
   "0_main.pdf"
   (rewritten before read)
-["xelatex"] 1796814757.94403 "c:/Users/ivan_/OneDrive/Рабочий стол/LTE/lb5_1/0_main.tex" "0_main.xdv" "0_main" 1796814763.79125 0
-  "0_main.aux" 1796814761 6639 9accdf34f19a93e1f3b1954ea02d54f3 "xelatex"
+["xelatex"] 1796815326.01113 "c:/Users/ivan_/OneDrive/Рабочий стол/LTE/lb5_1/0_main.tex" "0_main.xdv" "0_main" 1796815331.79124 0
+  "0_main.aux" 1796815328 8533 f0d866853703334c2f2111be04a14cec "xelatex"
   "0_main.bbl" 0 -1 0 "biber 0_main"
-  "0_main.out" 1796814761 6324 cdc4a55382f59518901c807e397e27f6 "xelatex"
-  "0_main.run.xml" 1796814761 2612 97a883946e8822cbe653905b0d4b2d55 "xelatex"
+  "0_main.out" 1796815328 6665 ca100d4a9b0ef277643a8087345baf7b "xelatex"
+  "0_main.run.xml" 1796815328 2612 927856dba0004ed57ffaea4736c42076 "xelatex"
   "0_main.tex" 1765101222 19127 8f8e4b87fa29f7597102b37e41b29907 ""
-  "0_main.toc" 1796814761 2402 b2d158b2aa15690c134d44eb69c357e0 "xelatex"
+  "0_main.toc" 1796815328 2479 aeb6593dc2a4a78577bea1a6d35e5bae "xelatex"
   "1_title.tex" 1796806450 1518 8ebea5b43a3eb36e2059e7fe5da26cf5 ""
   "2_intro.tex" 1796814756 2470 1406bfc87e3942a9aa9a71eeea43f140 ""
-  "3_chap1.tex" 1796806990 5543 5936f561f69cc83733bca01ce4f66513 ""
-  "4_chap2.tex" 1796806835 2117 dc6b84ea44e067dafadda19344772502 ""
-  "5_chap3.tex" 1796806835 4885 433e939edef4ef6b563b68a877ec888e ""
-  "6_chap4.tex" 1796806847 2179 9bf55901f87df70bbb48b81fda4ce5e8 ""
+  "3_chap1.tex" 1796815294 6133 af07d1b758e8da5e4fe4904dac84fc90 ""
+  "4_chap2.tex" 1796815299 2620 eecf5fda23ab4e4c599e073d5c3bb9b4 ""
+  "5_chap3.tex" 1796815315 4965 faa395a20e248eff0a94f16dd8e15984 ""
+  "6_chap4.tex" 1796815324 2086 62a62cf43f8afe69faeb9b63a589be2c ""
   "7_chap5.tex" 1796806847 2713 473eafd719250099a7134350f82a54d3 ""
   "8_chap6.tex" 1796806866 326 a169d21cf6275fd667ed1c1cc6c5392f ""
   "C:/Users/ivan_/AppData/Local/MiKTeX/miktex/data/le/xetex/xelatex.fmt" 1739089451 25453688 739f3b18ebfd9b38aa8590ab8c0ae0e9 ""
@@ -169,9 +169,10 @@
   "C:/Users/ivan_/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "C:/Users/ivan_/AppData/Local/Programs/MiKTeX/tex/latex/xpatch/xpatch.sty" 1585221260 8510 7803f78066c4f9d008405191a4b43073 ""
   "c:/Users/ivan_/OneDrive/Рабочий стол/LTE/lb5_1/0_main.tex" 1765101222 19127 8f8e4b87fa29f7597102b37e41b29907 ""
-  "images/zc_autocorr.png" 1796806797 142639 1c41a94a879b956bc76432b22c1ec2c1 ""
-  "images/zc_const_amp.png" 1796806795 200689 0c012de9e2f418246490e5136ea47df7 ""
-  "images/zc_formula.png" 1796806795 57475 e2f9510f99c0355c73c7e946dc0f91ec ""
+  "images/zc_formula.png" 1796815255 78655 c0d5bd907e54bbad0576e71a01825b9b ""
+  "images/zc_prach_const.png" 1796815258 282631 8e32f1d3eee28806a8386f51b9deb08b ""
+  "images/zc_prach_corr.png" 1796815259 292635 605381690a24c694934c248ca3e6b687 ""
+  "images/zc_pss_analysis.png" 1796815257 381411 799fbaac6b9c4d48509c2607a6d11ec1 ""
   (generated)
   "0_main.aux"
   "0_main.bcf"

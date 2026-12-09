@@ -1,35 +1,36 @@
 \chapter{Практическая реализация}
 \label{ch:practical_zc}
 
-\section{Программная генерация и проверка свойств Zadoff--Chu}
+\section{Программная реализация сигналов PSS и PRACH}
 
-Для исследования свойств последовательности Zadoff--Chu был разработан программный скрипт на языке Python с использованием библиотеки векторных вычислений \texttt{NumPy} и средств визуализации \texttt{Matplotlib}. В качестве параметров выбраны длина $N_{ZC} = 63$ и корень $u = 25$, что соответствует одному из трех первичных сигналов синхронизации PSS в стандарте LTE.
+Для исследования корреляционных свойств ZC-последовательностей в стандарте LTE был написан скрипт на языке Python. В соответствии со статьей~\cite{lazarev_2016} в программе реализованы:
+\begin{enumerate}
+    \item Генерация трех первичных синхросигналов \textbf{PSS} длиной $62$ отсчета для корневых индексов $q = 25, 29, 34$.
+    \item Генерация набора из \textbf{64 преамбул PRACH} формата $0$ ($N_{ZC} = 839$) при значении параметра $\texttt{zeroCorrelationZoneConfig} = 5$, которому соответствует шаг циклического сдвига $N_{CS} = 26$. При таком шаге из одной базовой последовательности ($\texttt{RACH\_ROOT\_SEQUENCE} = 4$, $q = 120$) формируется $\lfloor 839 / 26 \rfloor = 32$ преамбулы (индексы $[0]\dots[31]$ со сдвигами $0, 26, 52, \dots, 31 \cdot 26$), а оставшиеся $32$ преамбулы (индексы $[32]\dots[63]$) — из соседней корневой последовательности ($\texttt{RACH\_ROOT\_SEQUENCE} = 5$, $q = 719$)~\cite{lazarev_2016}.
+\end{enumerate}
 
-Листинг программы расчета последовательности, построения сигнального созвездия и вычисления периодической автокорреляционной функции представлен ниже:
-
-\begin{lstlisting}[language=Python, caption=Генерация последовательности Zadoff--Chu и исследование ее свойств]
+\begin{lstlisting}[language=Python, caption=Генерация сигналов PSS и 64 преамбул PRACH стандарта LTE]
 import numpy as np
-import matplotlib.pyplot as plt
 
-def generate_zadoff_chu(u: int, N: int, q: int = 0) -> np.ndarray:
-    n = np.arange(N)
-    cf = N % 2
-    return np.exp(-1j * np.pi * u * n * (n + cf + 2 * q) / N)
+def generate_pss_lte(q: int) -> np.ndarray:
+    n1 = np.arange(0, 31)
+    n2 = np.arange(31, 62)
+    d1 = np.exp(-1j * np.pi * q * n1 * (n1 + 1) / 63.0)
+    d2 = np.exp(-1j * np.pi * q * (n2 + 1) * (n2 + 2) / 63.0)
+    return np.concatenate([d1, d2])
 
-N_ZC = 63
-u = 25
-zc_seq = generate_zadoff_chu(u=u, N=N_ZC)
+def generate_zc_prach(q: int, N_zc: int = 839) -> np.ndarray:
+    n = np.arange(N_zc)
+    return np.exp(-1j * np.pi * q * n * (n + 1) / N_zc)
 
-# Проверка постоянства амплитуды
-amplitudes = np.abs(zc_seq)
-print(f"Минимальная амплитуда: {amplitudes.min():.4f}, максимальная: {amplitudes.max():.4f}")
-
-# Вычисление периодической автокорреляции при циклическом сдвиге tau = 20
-tau_shift = 20
-zc_shifted = np.roll(zc_seq, tau_shift)
-lags = np.arange(N_ZC)
-autocorr = np.array([
-    np.abs(np.sum(zc_shifted * np.conj(np.roll(zc_seq, tau)))) / N_ZC
-    for tau in lags
-])
+def build_64_prach_preambles(q1: int = 120, q2: int = 719, N_cs: int = 26, N_zc: int = 839):
+    preambles = []
+    for q in (q1, q2):
+        base_seq = generate_zc_prach(q, N_zc)
+        num_shifts = N_zc // N_cs  # 839 // 26 = 32 сдвига на один корень
+        for nu in range(num_shifts):
+            preambles.append(np.roll(base_seq, -(nu * N_cs)))
+            if len(preambles) == 64:
+                return preambles
+    return preambles
 \end{lstlisting}
